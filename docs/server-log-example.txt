@@ -1,0 +1,20 @@
+[18:46:47.343] [main] Server started on port 5555
+Type 'list', 'stats' or 'stop'.
+[18:46:48.817] [acceptor] Connection #1 from /127.0.0.1:37302
+[18:46:48.834] [client-1] Alice logged in (#1)
+[18:46:48.837] [client-1] Alice is waiting for an opponent
+[18:46:48.837] [acceptor] Connection #2 from /127.0.0.1:37312
+[18:46:48.839] [client-2] Bob logged in (#2)
+[18:46:48.841] [client-2] Game started: Alice (X) vs Bob (O)
+[18:46:48.872] [client-1] Game over: Alice beat Bob
+[18:46:49.074] [client-2] Bob disconnected
+[18:46:49.074] [client-2] Bob left the game against Alice
+[18:46:49.077] [client-1] Alice is waiting for an opponent
+[18:46:49.078] [acceptor] Connection #3 from /127.0.0.1:37320
+[18:46:49.080] [client-3] Carol logged in (#3)
+[18:46:49.080] [client-3] Game started: Alice (X) vs Carol (O)
+[18:46:57.089] [client-3] Carol timed out (no heartbeat for 8000 ms)
+[18:46:57.089] [client-3] Carol left the game against Alice
+[18:46:58.906] [client-1] Alice disconnected
+[18:46:58.939] [shutdown-hook] Server shutting down, notifying 0 client(s)
+[18:46:58.940] [shutdown-hook] Server stopped

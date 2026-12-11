@@ -1,0 +1,20 @@
+flowchart TD
+  A([Client connects]) --> B[Set read timeout 8 s]
+  B --> C[/readLine/]
+  C -->|null EOF| X[reason = disconnected]
+  C -->|timeout| Y[reason = timed out]
+  C -->|IOException| Z[reason = connection error]
+  C -->|line| D{command?}
+  D -->|PING| E[send PONG] --> C
+  D -->|QUIT| X
+  D -->|other| F{logged in?}
+  F -->|no| G{HELLO with valid name?}
+  G -->|no| H[send ERROR] --> C
+  G -->|yes| I[reserve unique name<br/>send WELCOME<br/>Lobby.join] --> C
+  F -->|yes| J{MOVE / CHAT /<br/>PLAY_AGAIN?}
+  J -->|MOVE| K[GameSession.move] --> C
+  J -->|CHAT| L[GameSession.chat] --> C
+  J -->|PLAY_AGAIN| M[rematch or<br/>Lobby.join] --> C
+  J -->|unknown| H
+  X & Y & Z --> N[cleanup:<br/>GameSession.playerLeft -> OPPONENT_LEFT<br/>remove from Lobby and client list<br/>close socket]
+  N --> O([Thread ends])

@@ -1,0 +1,67 @@
+
+== Unit tests: Board (game logic) ==
+  PASS  new board is empty, not over                                        1 ms
+  PASS  place marks a cell; occupied cell is illegal                        5 ms
+  PASS  out-of-range and EMPTY moves are rejected                           0 ms
+  PASS  all 8 winning lines are detected for X and O                        0 ms
+  PASS  full board without line is a draw                                   0 ms
+  PASS  reset empties the board                                             0 ms
+  PASS  Mark.opponent and fromString                                        0 ms
+
+== Unit tests: Protocol and Message ==
+  PASS  format and parse round trip                                         8 ms
+  PASS  server CHAT keeps spaces in the text                                0 ms
+  PASS  client CHAT is one free-text argument                               0 ms
+  PASS  command is case-insensitive, empty line gives null                  0 ms
+  PASS  bad number argument falls back                                      0 ms
+  PASS  name validation                                                     1 ms
+  PASS  chat sanitising removes newlines and limits length                  0 ms
+
+== Server tests (using StubClient) ==
+  PASS  HELLO -> WELCOME, then WAITING                                     78 ms
+  PASS  commands before HELLO are refused                                   7 ms
+  PASS  invalid name is refused                                             2 ms
+  PASS  duplicate names become unique (Ann, Ann2)                          11 ms
+  PASS  two players are paired: START X/O and turns                        15 ms
+  PASS  moving out of turn -> INVALID                                      11 ms
+  PASS  occupied / out-of-range / non-numeric cell -> INVALID              11 ms
+  PASS  X wins on the top row: GAME_OVER WIN/LOSE + SCORE                  23 ms
+  PASS  full board without winner -> GAME_OVER DRAW                        14 ms
+  PASS  chat is relayed to both players with spaces intact                  8 ms
+  PASS  UTF-8 chat (accents, emoji) arrives unchanged                      16 ms
+  PASS  rematch: both PLAY_AGAIN -> new round, other player starts         14 ms
+  PASS  PLAY_AGAIN while game is running -> INVALID                         9 ms
+  PASS  PING is answered with PONG                                          3 ms
+
+== Client network tests (using StubServer) ==
+  PASS  connecting to a port without server gives a clear error             4 ms
+  PASS  client sends HELLO and decodes every server message                13 ms
+  PASS  client requests are formatted correctly                             3 ms
+  PASS  client sends heartbeat PINGs                                     2002 ms
+
+== End-to-end (real server + real client connections) ==
+  PASS  full game Alice vs Bob through ServerConnection                    10 ms
+
+== Failure handling (client down / server down) ==
+  PASS  client crashes mid-game -> opponent gets OPPONENT_LEFT              6 ms
+  PASS  after OPPONENT_LEFT, PLAY_AGAIN finds a new opponent                9 ms
+  PASS  waiting player disconnects -> removed from lobby                   15 ms
+  PASS  graceful server stop -> client told 'shut down'                     4 ms
+  PASS  server crash (no SHUTDOWN) -> client detects lost connection        2 ms
+  PASS  server restarted on same port -> client can reconnect               7 ms
+  PASS  server crash while client idle (stub) -> detected                   2 ms
+        detected after 8010 ms
+  PASS  frozen server (no data) -> client times out                      8014 ms
+        detected after 8005 ms
+  PASS  frozen client (no heartbeat) -> server drops it, opponent told   8011 ms
+
+== Multithreaded load test (many concurrent games) ==
+        clients=20 games=10 moves=50 total=59 ms  move latency avg=0.79 ms p95=2.65 ms max=4.06 ms errors=0
+  PASS  20 concurrent clients (10 games)                                   74 ms
+        clients=100 games=50 moves=250 total=241 ms  move latency avg=0.55 ms p95=1.59 ms max=4.38 ms errors=0
+  PASS  100 concurrent clients (50 games)                                 285 ms
+        clients=400 games=200 moves=1000 total=1032 ms  move latency avg=0.31 ms p95=1.19 ms max=5.81 ms errors=0
+  PASS  400 concurrent clients (200 games)                               1114 ms
+
+==========================================================
+Passed: 45   Failed: 0   Time: 19.9 s

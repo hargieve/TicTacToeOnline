@@ -1,0 +1,15 @@
+flowchart TD
+  A([MOVE cell received]) --> B{session closed?}
+  B -->|yes| R1[INVALID opponent has left]
+  B -->|no| C{round over?}
+  C -->|yes| R2[INVALID the game is over]
+  C -->|no| D{player's mark == turn?}
+  D -->|no| R3[INVALID not your turn]
+  D -->|yes| E{0 <= cell <= 8<br/>and cell empty?}
+  E -->|no| R4[INVALID cell not available]
+  E -->|yes| F[board.place<br/>broadcast MOVED]
+  F --> G{winner?}
+  G -->|yes| H[GAME_OVER WIN / LOSE + line<br/>update score, send SCORE]
+  G -->|no| I{board full?}
+  I -->|yes| J[GAME_OVER DRAW<br/>send SCORE]
+  I -->|no| K[switch turn<br/>YOUR_TURN / OPPONENT_TURN]

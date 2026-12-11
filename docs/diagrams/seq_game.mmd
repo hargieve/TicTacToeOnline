@@ -1,0 +1,37 @@
+sequenceDiagram
+  participant A as Client A (Alice)
+  participant S as Server
+  participant B as Client B (Bob)
+  A->>S: HELLO Alice
+  S-->>A: WELCOME Alice
+  S-->>A: WAITING
+  B->>S: HELLO Bob
+  S-->>B: WELCOME Bob
+  S-->>A: START X Bob
+  S-->>B: START O Alice
+  S-->>A: SCORE 0 0 0
+  S-->>B: SCORE 0 0 0
+  S-->>A: YOUR_TURN
+  S-->>B: OPPONENT_TURN
+  A->>S: MOVE 4
+  Note over S: check turn + cell, update Board
+  S-->>A: MOVED X 4
+  S-->>B: MOVED X 4
+  S-->>B: YOUR_TURN
+  S-->>A: OPPONENT_TURN
+  B->>S: CHAT nice move
+  S-->>A: CHAT Bob nice move
+  S-->>B: CHAT Bob nice move
+  Note over A,B: ... moves continue ...
+  A->>S: MOVE 6
+  S-->>A: MOVED X 6
+  S-->>B: MOVED X 6
+  S-->>A: GAME_OVER WIN 2,4,6
+  S-->>B: GAME_OVER LOSE 2,4,6
+  S-->>A: SCORE 1 0 0
+  S-->>B: SCORE 0 1 0
+  A->>S: PLAY_AGAIN
+  S-->>B: INFO Alice wants a rematch
+  B->>S: PLAY_AGAIN
+  S-->>A: START X Bob
+  S-->>B: START O Alice

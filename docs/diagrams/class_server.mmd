@@ -1,0 +1,77 @@
+classDiagram
+  direction TB
+
+  class Protocol {
+    <<constants>>
+    +DEFAULT_PORT = 5555
+    +HEARTBEAT_INTERVAL_MS = 2000
+    +PEER_TIMEOUT_MS = 8000
+    +isValidName(String) boolean
+    +sanitizeChat(String) String
+  }
+  class Message {
+    -String command
+    -String[] args
+    +of(cmd, args...) Message
+    +parse(line, fromServer) Message
+    +arg(i) String
+    +intArg(i, fallback) int
+  }
+  class Board {
+    -Mark[9] cells
+    +place(cell, mark)
+    +isLegal(cell) boolean
+    +winner() Mark
+    +winningLine() int[]
+    +isFull() boolean
+    +reset()
+  }
+  class Mark {
+    <<enumeration>>
+    X
+    O
+    EMPTY
+    +opponent() Mark
+  }
+  
+
+  class TicTacToeServer {
+    -Lobby lobby
+    -Set~ClientHandler~ clients
+    -ExecutorService pool
+    +start()
+    +stop()
+    +crash()
+  }
+  class ClientHandler {
+    <<Runnable>>
+    -Socket socket
+    -String name
+    -GameSession session
+    +run()
+    +send(message)
+    +close()
+  }
+  class Lobby {
+    -ClientHandler waiting
+    +join(player) GameSession
+    +remove(player)
+  }
+  class GameSession {
+    -ClientHandler playerX, playerO
+    -Board board
+    -Mark turn
+    +start()
+    +move(player, cell)
+    +chat(player, text)
+    +requestRematch(player)
+    +playerLeft(player)
+  }
+  
+  ClientHandler ..> Message : parses
+  TicTacToeServer "1" o-- "*" ClientHandler
+  TicTacToeServer *-- Lobby
+  Lobby ..> GameSession : creates
+  GameSession "1" --> "2" ClientHandler
+  GameSession *-- Board
+  Board --> Mark

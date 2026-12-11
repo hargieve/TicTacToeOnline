@@ -1,0 +1,21 @@
+stateDiagram-v2
+  [*] --> NotConnected
+  NotConnected --> Connecting: Connect
+  Connecting --> NotConnected: error (no server)
+  Connecting --> Waiting: WELCOME + WAITING
+  Waiting --> MyTurn: START + YOUR_TURN
+  Waiting --> OpponentTurn: START + OPPONENT_TURN
+  MyTurn --> OpponentTurn: click cell / MOVED
+  OpponentTurn --> MyTurn: YOUR_TURN
+  MyTurn --> RoundOver: GAME_OVER
+  OpponentTurn --> RoundOver: GAME_OVER
+  RoundOver --> MyTurn: both PLAY_AGAIN
+  RoundOver --> OpponentTurn: both PLAY_AGAIN
+  MyTurn --> OpponentGone: OPPONENT_LEFT
+  OpponentTurn --> OpponentGone: OPPONENT_LEFT
+  RoundOver --> OpponentGone: OPPONENT_LEFT
+  OpponentGone --> Waiting: Find new opponent
+  Waiting --> Disconnected: SHUTDOWN / EOF / timeout
+  MyTurn --> Disconnected: SHUTDOWN / EOF / timeout
+  OpponentTurn --> Disconnected: SHUTDOWN / EOF / timeout
+  Disconnected --> Connecting: Reconnect

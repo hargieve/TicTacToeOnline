@@ -1,0 +1,18 @@
+flowchart LR
+  subgraph C1["Client A (Swing)"]
+    GF1[GameFrame<br/>BoardPanel / ChatPanel] -- ServerListener --- SC1[ServerConnection<br/>reader + heartbeat threads]
+  end
+  subgraph C2["Client B (Swing)"]
+    GF2[GameFrame<br/>BoardPanel / ChatPanel] -- ServerListener --- SC2[ServerConnection<br/>reader + heartbeat threads]
+  end
+  subgraph S["TicTacToeServer (port 5555)"]
+    ACC[Acceptor thread<br/>ServerSocket.accept] --> POOL[(Cached thread pool)]
+    POOL --> H1[ClientHandler A]
+    POOL --> H2[ClientHandler B]
+    H1 & H2 --> LOB[Lobby<br/>matchmaking]
+    LOB --> GS[GameSession<br/>Board = source of truth<br/>scores, chat, rematch]
+  end
+  SC1 <== "TCP text protocol" ==> H1
+  SC2 <== "TCP text protocol" ==> H2
+  COMMON[[common: Protocol, Message, Board, Mark]] -.used by.- SC1
+  COMMON -.used by.- GS

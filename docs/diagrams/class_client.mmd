@@ -1,0 +1,46 @@
+classDiagram
+  direction LR
+
+  class ServerListener {
+    <<interface>>
+    +onWelcome(name)
+    +onGameStart(mark, opponent)
+    +onTurn(myTurn)
+    +onMoved(mark, cell)
+    +onGameOver(result, line)
+    +onChat(from, text)
+    +onOpponentLeft()
+    +onDisconnected(reason, shutdown)
+  }
+  class ServerConnection {
+    -Socket socket
+    -ScheduledExecutorService heartbeat
+    +connect(host, port, name)
+    +sendMove(cell)
+    +sendChat(text)
+    +sendPlayAgain()
+    +disconnect()
+  }
+  class GameFrame {
+    <<JFrame>>
+  }
+  class BoardPanel {
+    <<JPanel>>
+  }
+  class ChatPanel {
+    <<JPanel>>
+  }
+  class ConnectDialog {
+    <<JDialog>>
+  }
+  
+  class Message
+  class Mark
+  ServerConnection ..> Message : parses
+  ServerListener ..> Mark
+  ServerConnection --> ServerListener : notifies
+  GameFrame ..|> ServerListener
+  GameFrame --> ServerConnection
+  GameFrame *-- BoardPanel
+  GameFrame *-- ChatPanel
+  GameFrame ..> ConnectDialog

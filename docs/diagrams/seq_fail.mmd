@@ -1,0 +1,29 @@
+sequenceDiagram
+  participant A as Client A
+  participant S as Server
+  participant B as Client B
+  loop every 2 s
+    A->>S: PING
+    S-->>A: PONG
+  end
+  rect rgb(255,236,236)
+  Note over B: Case 1: client B crashes (socket closed)
+  B--xS: connection reset / EOF
+  Note over S: readLine() returns null or throws IOException
+  S-->>A: OPPONENT_LEFT
+  end
+  rect rgb(255,245,225)
+  Note over B: Case 2: client B frozen (no data)
+  Note over S: no line for 8 s -> SocketTimeoutException
+  S-->>A: OPPONENT_LEFT
+  end
+  rect rgb(232,240,255)
+  Note over S: Case 3: planned stop (console "stop" / Ctrl+C)
+  S-->>A: SHUTDOWN
+  Note over A: "The server was shut down"
+  end
+  rect rgb(232,246,235)
+  Note over S: Case 4: server killed or frozen
+  S--xA: EOF / IOException, or no PONG for 8 s
+  Note over A: "Connection lost" dialog, Reconnect button
+  end
