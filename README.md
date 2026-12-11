@@ -68,7 +68,7 @@ The protocol is line-based UTF-8 text with one message per line: `COMMAND arg1 a
 | `PING` / `PONG` | `PING` / `PONG`, `OPPONENT_LEFT`, `ERROR <text>`, `SHUTDOWN` |
 | `QUIT` | |
 
-Cells are numbered 0–8, row by row. Full details are in `Report.pdf` and in `src/tictactoe/common/Protocol.java`.
+Cells are numbered 0–8, row by row. Full details are in `Report.pdf`, `Declaration.pdf` and in `src/tictactoe/common/Protocol.java`.
 
 ## Troubleshooting
 
